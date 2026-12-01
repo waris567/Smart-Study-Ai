@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6c4cf1"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Study VIP</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#f6f5fb;--card:#fff;--tx:#1d1b2e;--mu:#6b6880;--ac:#6c4cf1;--ac2:#e9e4ff;--ok:#1f9d63;--bd:#e4e1f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13121c;--card:#1e1c2c;--tx:#efedf8;--mu:#9d9ab3;--ac:#8c74ff;--ac2:#2c2750;--ok:#3ecf8e;--bd:#2f2c44}}
+:root[data-theme=dark]{--bg:#13121c;--card:#1e1c2c;--tx:#efedf8;--mu:#9d9ab3;--ac:#8c74ff;--ac2:#2c2750;--ok:#3ecf8e;--bd:#2f2c44}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+#app{max-width:640px;margin:auto;padding:14px 14px calc(88px + env(safe-area-inset-bottom,0px))}
+h1{font-size:20px;margin:4px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.c h3{margin:0 0 8px;font-size:15px}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin-bottom:8px}
+textarea{min-height:90px;resize:vertical}
+button{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:var(--ac);color:#fff;cursor:pointer}
+button.g{background:var(--ac2);color:var(--ac)}button.d{background:transparent;color:var(--mu);padding:4px 8px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.n{flex:none}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;color:var(--mu);font-size:10px;padding:6px 2px;border-radius:10px}
+nav button b{display:block;font-size:17px;font-weight:400}nav button.on{color:var(--ac);background:var(--ac2)}
+.big{font-size:56px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px}.st div{background:var(--ac2);border-radius:12px;padding:10px;text-align:center}
+.st b{display:block;font-size:22px;color:var(--ac)}.st span{font-size:12px;color:var(--mu)}
+.bars{display:flex;gap:6px;align-items:flex-end;height:90px}.bars div{flex:1;text-align:center;font-size:10px;color:var(--mu)}
+.bars i{display:block;background:var(--ac);border-radius:6px 6px 0 0;min-height:3px;margin-bottom:3px}
+.t{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.t:last-child{border:0}
+.t input{width:auto;margin:0}.t span{flex:1}.done{text-decoration:line-through;color:var(--mu)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.chips button{padding:6px 10px;font-size:13px}
+.msg{padding:10px 12px;border-radius:14px;margin-bottom:8px;white-space:pre-wrap;word-wrap:break-word}
+.me{background:var(--ac);color:#fff;margin-left:30px}.ai{background:var(--ac2);margin-right:20px}
+.card3d{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;padding:20px;border:2px dashed var(--ac);border-radius:16px;cursor:pointer;margin-bottom:10px}
+.mu{color:var(--mu);font-size:13px}.opt{display:block;padding:9px;border:1px solid var(--bd);border-radius:10px;margin-bottom:6px;cursor:pointer}.opt input{width:auto;margin:0 8px 0 0}.rv{color:#fff;margin-top:8px}.sec{display:none}.sec.on{display:block}
+.hero{background:linear-gradient(135deg,#6c4cf1,#e84a9b 55%,#ff9a3c);color:#fff;border-radius:22px;padding:16px;margin:4px 0 14px;box-shadow:0 8px 22px rgba(108,76,241,.35);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.15);pointer-events:none}
+.hero h1{margin:0;font-size:24px;color:#fff}.hero p{margin:2px 0 10px;opacity:.92;font-size:13px}
+.hero button{background:rgba(255,255,255,.25);color:#fff;position:relative;z-index:1}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.25);font-size:12px}
+.offb{display:none;background:#fff3cd;color:#664d03;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+.st div{color:#fff}.st b{color:#fff}.st span{color:rgba(255,255,255,.88)}
+.st div:nth-child(1){background:linear-gradient(135deg,#6c4cf1,#9a7bff)}.st div:nth-child(2){background:linear-gradient(135deg,#ff7a45,#ff4e7e)}
+.st div:nth-child(3){background:linear-gradient(135deg,#12a9c9,#2f6bff)}.st div:nth-child(4){background:linear-gradient(135deg,#1f9d63,#7ad65c)}
+.c h3{color:var(--ac)}.c{border-top:3px solid var(--ac)}
+body.off #nav button[data-t=ai]{opacity:.55}
+</style></head><body><div id="app">
+<div class="hero"><div class="row" style="align-items:flex-start"><div><h1>🎓 Study VIP</h1><p>Study smart · Focus · Learn</p><span class="badge" id="net">🟢 Online</span></div><button id="th" class="n" style="padding:6px 10px">🌓</button></div></div>
+<div class="offb" id="offb">📴 Offline mode: timer, tasks, cards, notes, dictionary and phrasebook work. AI features need internet.</div>
+
+<section class="sec on" id="home">
+ <div class="c"><h3>Today’s summary</h3><div class="st" id="stats"></div></div>
+ <div class="c"><h3>Last 7 days (minutes)</h3><div class="bars" id="bars"></div></div>
+ <div class="c"><h3>Exam countdown</h3><div id="exam"></div>
+  <div class="row"><input id="en" placeholder="Exam name"><input id="ed" type="date"></div><button class="g" id="es">Save</button></div>
+ <div class="c"><h3>Subject goals (this week, minutes)</h3><div id="subs"></div>
+  <div class="row"><input id="sn" placeholder="Subject"><input id="sg" type="number" placeholder="Goal (min)" class="n" style="width:110px"></div><button class="g" id="sa">Add subject</button></div>
+ <div class="c"><h3>🎯 Daily goal</h3><div id="dg"></div><div class="row"><input id="dgi" type="number" placeholder="Daily minutes (e.g. 120)"><button class="g n" id="dgs">Set</button></div></div>
+ <div class="c"><h3>📊 Marks / Grade calculator</h3><div class="row"><input id="g1" type="number" placeholder="Obtained"><input id="g2" type="number" placeholder="Total"></div><button class="g" id="g3">Calculate percentage</button><p id="g4"></p></div>
+ <div class="c"><h3>Backup</h3><div class="row"><button class="g" id="ex">Export</button><button class="g" id="im">Import</button></div><button class="g" id="off" style="width:100%;margin-top:8px">⬇️ Download offline copy</button><textarea id="bk" placeholder="Paste backup text here to import" style="margin-top:8px"></textarea></div>
+</section>
+
+<section class="sec" id="timer">
+ <div class="c"><div class="chips" id="modes"></div><div class="big" id="clock">25:00</div>
+  <select id="tsub"></select>
+  <div class="row"><button id="tgo">▶ Start</button><button class="g" id="trs">Reset</button></div>
+  <p class="mu" id="tinfo" style="text-align:center"></p></div>
+</section>
+
+<section class="sec" id="tasks">
+ <div class="c"><input id="tt" placeholder="New task..."><div class="row"><select id="tts"></select><input id="td" type="date"></div><button id="ta">Add task</button></div>
+ <div class="c" id="tl"></div>
+</section>
+
+<section class="sec" id="cards">
+ <div class="c"><div id="cq"></div></div>
+ <div class="c"><h3>New card</h3><input id="cf" placeholder="Question / Term"><input id="cb" placeholder="Answer"><button id="cadd">Add card</button>
+  <hr style="border:0;border-top:1px solid var(--bd);margin:12px 0"><input id="ct" placeholder="Enter a topic and AI will make cards"><button class="g" id="cai">✨ Generate 6 cards with AI</button><p class="mu" id="cst"></p></div>
+</section>
+
+<section class="sec" id="test">
+ <div class="c"><h3>🧪 Auto Test Generator</h3>
+  <input id="tp" placeholder="Topic or chapter (e.g. Photosynthesis)">
+  <textarea id="tsrc" placeholder="(Optional) Paste your notes and the test will be made from them" style="min-height:60px"></textarea>
+  <div class="row"><select id="tnum"><option>5</option><option selected>10</option><option>15</option><option>20</option></select><select id="tdif"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+  <select id="tk"><option value="mix">MCQ + True/False + Short</option><option value="mcq">MCQ only</option><option value="short">Short answers only</option></select>
+  <button id="tgen">✨ Generate test</button><p class="mu" id="tmsg"></p></div>
+ <div id="tbox"></div>
+ <div class="c" id="thist"></div>
+</section>
+
+<section class="sec" id="dict">
+ <div class="c"><h3>📖 English → Urdu &amp; Sindhi Dictionary</h3>
+  <div class="row"><input id="dw" placeholder="Type an English word..." style="margin:0"><button class="n" id="dgo">Search</button></div>
+  <p class="mu">Built-in words work offline. Any other word needs internet (AI).</p><p class="mu" id="dmsg"></p></div>
+ <div id="dres"></div>
+ <div class="c" id="dsaved"></div>
+</section>
+
+<section class="sec" id="trn">
+ <div class="c"><h3>🌐 Language Translator</h3>
+  <div class="row"><select id="tfrom"></select><button class="g n" id="tswap" style="margin-bottom:8px">⇄</button><select id="tto"></select></div>
+  <textarea id="tin" placeholder="Type or paste text..."></textarea>
+  <button id="tgo2">Translate</button><p class="mu" id="tmsg2"></p></div>
+ <div id="tout"></div>
+ <div class="c"><h3>📴 Offline phrasebook</h3><p class="mu">Works without internet (English, Urdu, Sindhi, Hindi). Tap a phrase.</p><div class="chips" id="tpb"></div></div>
+</section>
+
+<section class="sec" id="notes">
+ <div class="c"><input id="nt" placeholder="Note title"><textarea id="nb" placeholder="Write a note..."></textarea>
+  <div class="row"><button id="na">Save note</button><button class="g" id="nsum">✨ AI summary</button></div></div>
+ <div id="nl"></div>
+</section>
+
+<section class="sec" id="ai">
+ <div class="c"><div class="chips" id="am"></div><div id="chat"><p class="mu">Ask anything. No API key needed. Pick a mode or just type.</p></div>
+  <textarea id="ai_in" placeholder="Type your question..." style="min-height:60px"></textarea>
+  <div class="row"><button id="asend">Send</button><button class="g" id="aclr">Clear</button></div></div>
+</section>
+</div>
+<nav id="nav"></nav>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={log:{},subs:[{n:'General',g:300}],tasks:[],cards:[],notes:[],exam:null,theme:''};
+try{const r=localStorage.getItem('svip');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('svip',JSON.stringify(S))}catch(e){}};
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.toISOString().slice(0,10)};
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+$('th').onclick=()=>{const d=matchMedia('(prefers-color-scheme:dark)').matches;const cur=S.theme||(d?'dark':'light');S.theme=cur=='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;save()};
+
+const tabs=[['home','🏠','Home'],['timer','⏱️','Timer'],['tasks','✅','Tasks'],['cards','🃏','Cards'],['test','🧪','Test'],['dict','📖','Dict'],['trn','🌐','Trans'],['notes','📝','Notes'],['ai','🤖','AI']];
+$('nav').innerHTML=tabs.map(t=>`<button data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join('');
+function go(t){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));if(t=='home')home();if(t=='timer')subSel('tsub');if(t=='tasks'){subSel('tts');tasks()}if(t=='cards')cardQ();if(t=='notes')notes();if(t=='test'){thist();tshow()}if(t=='dict')dsaved();scrollTo(0,0)}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+function subSel(id){$(id).innerHTML=S.subs.map(s=>`<option>${esc(s.n)}</option>`).join('')}
+const mins=(d)=>Object.values(S.log[d]||{}).reduce((a,b)=>a+b,0);
+
+/* HOME */
+function home(){
+ let streak=0;for(let i=mins(day())?0:1;mins(day(-i))>0;i++)streak++;
+ const wk=[...Array(7)].map((_,i)=>mins(day(i-6)));
+ const open=S.tasks.filter(t=>!t.d).length,due=S.cards.filter(c=>c.due<=day()).length;
+ $('stats').innerHTML=`<div><b>${mins(day())}</b><span>Minutes today</span></div><div><b>🔥 ${streak}</b><span>Day streak</span></div><div><b>${open}</b><span>Pending tasks</span></div><div><b>${due}</b><span>Cards due</span></div>`;
+ const mx=Math.max(30,...wk);
+ $('bars').innerHTML=wk.map((v,i)=>`<div><i style="height:${v/mx*70}px"></i>${['Ito','Pir','Man','Bud','Jum','Jum','Haf'][0]&&day(i-6).slice(8)}</div>`).join('');
+ if(S.exam){const n=Math.ceil((new Date(S.exam.d)-new Date(day()))/864e5);$('exam').innerHTML=`<p><b>${esc(S.exam.n)}</b>: ${n>=0?n+' days left':'passed'}</p>`}else $('exam').innerHTML='<p class="mu">No exam set.</p>';
+ $('subs').innerHTML=S.subs.map((s,i)=>{let w=0;for(let k=0;k<7;k++)w+=(S.log[day(-k)]||{})[s.n]||0;const p=Math.min(100,w/s.g*100||0);return `<div style="margin-bottom:8px"><div class="row"><span>${esc(s.n)} <span class="mu">${w}/${s.g}</span></span><button class="d n" data-ds="${i}">✕</button></div><div style="height:8px;background:var(--ac2);border-radius:8px"><div style="height:8px;width:${p}%;background:var(--ok);border-radius:8px"></div></div></div>`}).join('');
+}
+$('es').onclick=()=>{if($('en').value&&$('ed').value){S.exam={n:$('en').value,d:$('ed').value};save();home()}};
+$('sa').onclick=()=>{const n=$('sn').value.trim();if(n){S.subs.push({n,g:+$('sg').value||300});$('sn').value='';save();home()}};
+$('subs').onclick=e=>{const i=e.target.dataset.ds;if(i!=null&&S.subs.length>1){S.subs.splice(i,1);save();home()}};
+$('ex').onclick=()=>{$('bk').value=JSON.stringify(S);$('bk').select()};
+$('im').onclick=()=>{try{S=Object.assign(S,JSON.parse($('bk').value));save();home();alert('Imported')}catch(e){alert('Invalid backup text')}};
+
+/* TIMER */
+const M=[['Focus',25],['Break',5],['Long',15]];let mi=0,left=1500,run=null,endAt=0;
+$('modes').innerHTML=M.map((m,i)=>`<button class="${i?'g':''}" data-m="${i}">${m[0]} ${m[1]}m</button>`).join('');
+$('modes').onclick=e=>{const i=e.target.dataset.m;if(i==null)return;stop();mi=+i;left=M[mi][1]*60;draw();[...$('modes').children].forEach((b,k)=>b.className=k==mi?'':'g')};
+function draw(){$('clock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');document.title=run?$('clock').textContent+' Study VIP':'Study VIP';$('tgo').textContent=run?'⏸ Pause':'▶ Start'}
+function stop(){clearInterval(run);run=null;draw()}
+$('tgo').onclick=()=>{if(run)return stop();endAt=Date.now()+left*1000;run=setInterval(()=>{left=Math.max(0,Math.round((endAt-Date.now())/1000));draw();if(!left){stop();if(mi==0){const d=day(),s=$('tsub').value;S.log[d]=S.log[d]||{};S.log[d][s]=(S.log[d][s]||0)+M[0][1];save();$('tinfo').textContent='Session complete! +25 min ✅'}else $('tinfo').textContent='Break over, back to studying!';try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}left=M[mi][1]*60;draw()}},500);draw()};
+$('trs').onclick=()=>{stop();left=M[mi][1]*60;draw()};
+
+/* TASKS */
+function tasks(){const l=[...S.tasks].sort((a,b)=>a.d-b.d||(a.due||'9').localeCompare(b.due||'9'));$('tl').innerHTML=l.length?l.map(t=>`<div class="t"><input type="checkbox" data-c="${t.id}" ${t.d?'checked':''}><span class="${t.d?'done':''}">${esc(t.t)}<br><small class="mu">${esc(t.s)} ${t.due?'· '+t.due:''}</small></span><button class="d" data-x="${t.id}">✕</button></div>`).join(''):'<p class="mu">No tasks yet.</p>'}
+$('ta').onclick=()=>{const t=$('tt').value.trim();if(!t)return;S.tasks.push({id:Date.now(),t,s:$('tts').value,due:$('td').value,d:0});$('tt').value='';save();tasks()};
+$('tl').onclick=e=>{const c=e.target.dataset.c,x=e.target.dataset.x;if(c){const t=S.tasks.find(t=>t.id==c);t.d=t.d?0:1}if(x)S.tasks=S.tasks.filter(t=>t.id!=x);save();tasks()};
+
+/* CARDS (spaced repetition) */
+let cur=null,flip=false;
+function cardQ(){const q=S.cards.filter(c=>c.due<=day());cur=q[0]||null;flip=false;
+ $('cq').innerHTML=cur?`<div class="mu">${q.length} due · total ${S.cards.length}</div><div class="card3d" id="cc">${esc(cur.f)}</div><div class="row" id="cr" style="display:none"><button class="g" data-r="0">Again</button><button data-r="1">Got it</button></div><button class="d" data-del="1">Delete card</button>`:`<p class="mu">${S.cards.length?'All cards done for today 🎉':'Add some cards first.'}</p>`}
+$('cq').onclick=e=>{if(e.target.id=='cc'){flip=!flip;$('cc').textContent=flip?cur.b:cur.f;$('cr').style.display=flip?'flex':'none'}
+ const r=e.target.dataset.r;if(r!=null){cur.k=r=='1'?Math.min((cur.k||0)+1,5):0;const gap=[0,1,2,4,8,16][cur.k];const d=new Date();d.setDate(d.getDate()+gap);cur.due=r=='1'?d.toISOString().slice(0,10):day();if(r=='0'){S.cards.push(S.cards.splice(S.cards.indexOf(cur),1)[0]);cur.due=day()}save();cardQ()}
+ if(e.target.dataset.del){S.cards=S.cards.filter(c=>c!==cur);save();cardQ()}};
+$('cadd').onclick=()=>{const f=$('cf').value.trim(),b=$('cb').value.trim();if(f&&b){S.cards.push({f,b,k:0,due:day()});$('cf').value=$('cb').value='';save();cardQ()}};
+
+/* AI (via Claude runtime, no API key) */
+let smp=null;
+function initAI(){try{if(typeof claude!='undefined'&&!smp)claude.use('sample').then(s=>{smp=s}).catch(()=>{})}catch(e){}}
+initAI();
+function need(){if(!navigator.onLine)throw{message:'📴 You’re offline. This feature needs internet; everything else works offline.'};if(!smp)throw{message:'AI works only when this link is opened inside the Claude app or claude.ai (login required).'}}
+async function ask(input,json){
+ need();
+ return json?smp.json(input,{cache:false}):smp(input,{cache:false});
+}
+const SYS='You are a friendly study tutor. Reply in clear, concise English with examples.';
+const AM=[['Explain','Explain this topic in simple language with an example: '],['Quiz','Make 5 MCQs on this topic and give the answers at the end: '],['Summary','Give a short bullet-point summary of: '],['Memory trick','Give me a mnemonic and trick to remember: '],['Study plan','Make a 7-day study plan for: '],['Essay','Write a good essay (intro, body, conclusion) on: '],['Translate','Translate this between Urdu, Sindhi and English: '],['Math steps','Solve this step by step: '],['Key facts','Give 10 key facts about: ']];
+$('am').innerHTML=AM.map((m,i)=>`<button class="g" data-a="${i}">${m[0]}</button>`).join('');
+$('am').onclick=e=>{const i=e.target.dataset.a;if(i!=null){$('ai_in').value=AM[i][1];$('ai_in').focus()}};
+let hist=[];
+function show(){$('chat').innerHTML=hist.length?hist.map(m=>`<div class="msg ${m.role=='user'?'me':'ai'}">${esc(m.content)}</div>`).join(''):'<p class="mu">Ask anything. No API key needed.</p>'}
+async function send(txt){
+ hist.push({role:'user',content:txt});show();
+ const box=document.createElement('div');box.className='msg ai';box.textContent='Thinking...';$('chat').appendChild(box);
+ try{need();const inp=[{role:'user',content:SYS+'\n\nConversation so far:\n'+hist.slice(0,-1).slice(-8).map(m=>m.role+': '+m.content).join('\n')+'\n\nNew user question: '+txt}];
+  const r=await smp(inp,{cache:false,onText:({text})=>{box.textContent=text}});hist.push({role:'assistant',content:r.text});show()}
+ catch(e){hist.pop();box.textContent='⚠️ '+(e.message||'AI unavailable');}
+}
+$('asend').onclick=()=>{const t=$('ai_in').value.trim();if(t){$('ai_in').value='';send(t)}};
+$('aclr').onclick=()=>{hist=[];show()};
+$('cai').onclick=async()=>{const t=$('ct').value.trim();if(!t)return;$('cst').textContent='Creating cards...';
+ try{const r=await ask(SYS+'\nTopic: "'+t+'". Make 6 flashcards. Return ONLY a JSON array: [{"f":"question","b":"answer"}]',true);
+  (Array.isArray(r)?r:[]).forEach(c=>c&&c.f&&c.b&&S.cards.push({f:String(c.f),b:String(c.b),k:0,due:day()}));save();$('cst').textContent='Cards added ✅';cardQ()}
+ catch(e){$('cst').textContent='⚠️ '+(e.message||'AI unavailable')}};
+
+/* NOTES */
+function notes(){$('nl').innerHTML=S.notes.map(n=>`<div class="c"><h3>${esc(n.t)}</h3><div style="white-space:pre-wrap">${esc(n.b)}</div>${n.s?`<div class="msg ai" style="margin:8px 0 0">${esc(n.s)}</div>`:''}<div class="row" style="margin-top:8px"><button class="g" data-ns="${n.id}">✨ Summary</button><button class="g" data-nq="${n.id}">🃏 Cards</button><button class="d n" data-nd="${n.id}">✕</button></div></div>`).join('')||'<p class="mu">No notes yet.</p>'}
+$('na').onclick=()=>{const t=$('nt').value.trim()||'Untitled',b=$('nb').value.trim();if(b){S.notes.unshift({id:Date.now(),t,b});$('nt').value=$('nb').value='';save();notes()}};
+$('nsum').onclick=async()=>{const b=$('nb').value.trim();if(!b)return;$('nsum').textContent='...';try{const r=await ask(SYS+'\nGive a short summary of this note:\n'+b);$('nb').value=b+'\n\n--- AI Summary ---\n'+r.text}catch(e){alert(e.message)}$('nsum').textContent='✨ AI summary'};
+$('nl').onclick=async e=>{const d=e.target.dataset,n=S.notes.find(n=>n.id==(d.ns||d.nq||d.nd));if(!n)return;
+ if(d.nd){S.notes=S.notes.filter(x=>x!==n)}
+ else{e.target.textContent='...';try{if(d.ns){n.s=(await ask(SYS+'\nGive a short summary:\n'+n.b)).text}else{const r=await ask(SYS+'\nMake 5 flashcards from this note. Return ONLY a JSON array: [{"f":"question","b":"answer"}]\n'+n.b,true);(Array.isArray(r)?r:[]).forEach(c=>c&&c.f&&c.b&&S.cards.push({f:String(c.f),b:String(c.b),k:0,due:day()}));alert('Cards added')}}catch(er){alert(er.message||'AI unavailable')}}
+ save();notes()};
+/* HOME EXTRAS */
+const _h=home;home=function(){_h();dg()};
+function dg(){const g=S.goal||0,m=mins(day());$('dg').innerHTML=g?`<p>${m} / ${g} min ${m>=g?'✅ Goal reached!':''}</p><div style="height:10px;background:var(--ac2);border-radius:8px;margin-bottom:8px"><div style="height:10px;width:${Math.min(100,m/g*100)}%;background:var(--ok);border-radius:8px"></div></div>`:'<p class="mu">No goal set.</p>'}
+$('dgs').onclick=()=>{S.goal=+$('dgi').value||0;save();dg()};
+$('g3').onclick=()=>{const a=+$('g1').value,b=+$('g2').value;if(!b)return;const p=a/b*100,g=p>=90?'A+':p>=80?'A':p>=70?'B':p>=60?'C':p>=50?'D':'F';$('g4').textContent=p.toFixed(1)+'% · Grade '+g};
+
+/* AUTO TEST */
+S.tests=S.tests||[];let TQ=null,t0=0;
+const tmsg=m=>{$('tmsg').textContent=m};
+$('tgen').onclick=async()=>{
+ const p=$('tp').value.trim(),src=$('tsrc').value.trim();if(!p&&!src)return tmsg('Enter a topic or notes');
+ tmsg('Generating test...');$('tgen').disabled=true;
+ const n=$('tnum').value,k=$('tk').value,kind=k=='mcq'?'MCQ only':k=='short'?'short answers only':'a mix of mcq, tf and short';
+ try{
+  const r=await ask(SYS+`\nTopic: "${p}". Difficulty: ${$('tdif').value}. Make ${n} questions (${kind}).${src?'\nUse only these notes:\n'+src.slice(0,6000):''}\nReturn ONLY a JSON array. Formats: {"t":"mcq","q":"..","o":["..","..","..",".."],"a":0,"e":"short reason"} | {"t":"tf","q":"..","a":true,"e":".."} | {"t":"short","q":"..","a":"model answer","e":""}. For mcq, a is the index (0-3) of the correct option.`,true);
+  const qs=(Array.isArray(r)?r:[]).map(x=>{if(!x||!x.q)return null;const e=String(x.e||'');if(x.t=='tf')return{t:'mcq',q:String(x.q),o:['True','False'],a:(x.a===true||x.a=='true')?0:1,e};if(x.t=='mcq'&&Array.isArray(x.o)&&x.o.length>1)return{t:'mcq',q:String(x.q),o:x.o.map(String),a:+x.a||0,e};if(x.t=='short')return{t:'short',q:String(x.q),a:String(x.a||''),e};return null}).filter(Boolean);
+  if(!qs.length)throw{message:'Could not generate the test, please try again'};
+  TQ={topic:p||'Notes',qs,ans:[],res:null};t0=Date.now();tmsg('');tshow();
+ }catch(e){tmsg('⚠️ '+(e.message||'AI unavailable'))}
+ $('tgen').disabled=false};
+function tshow(){
+ if(!TQ){$('tbox').innerHTML='';return}
+ const q=TQ,r=q.res;
+ $('tbox').innerHTML=(r?`<div class="c" style="text-align:center"><div class="big">${r.pct}%</div><div>${r.sc} / ${q.qs.length} correct · ${r.sec} sec</div><div class="mu">${r.pct>=80?'Excellent! 🌟':r.pct>=50?'Good, a little more practice':'Keep studying, you can do it 💪'}</div></div>`:'')
+ +q.qs.map((x,i)=>{const m=r&&r.m[i];return `<div class="c"><b>${i+1}. ${esc(x.q)}</b><div style="margin-top:8px">`+(x.t=='mcq'?x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" ${q.ans[i]===j?'checked':''} ${r?'disabled':''}>${esc(o)}</label>`).join(''):`<textarea data-s="${i}" ${r?'disabled':''} style="min-height:60px" placeholder="Write your answer">${esc(q.ans[i]||'')}</textarea>`)+'</div>'
+  +(m?`<div class="msg rv" style="background:${m.s>=1?'var(--ok)':m.s>0?'#c98a14':'#d64545'}">${m.s>=1?'✅ Correct':m.s>0?'🟡 Partial':'❌ Wrong'}${x.t=='mcq'?(m.s<1?' · Correct answer: '+esc(x.o[x.a]):''):(m.fb?' · '+esc(m.fb):'')+'\nModel answer: '+esc(x.a)}${x.e?'\n💡 '+esc(x.e):''}</div>`:'')+'</div>'}).join('')
+ +(r?`<div class="c">${q.adv?`<div class="msg ai">${esc(q.adv)}</div>`:''}<div class="row"><button class="g" id="twrong">🃏 Save wrong answers as cards</button></div><div class="row" style="margin-top:8px"><button class="g" id="tweak">🤖 Show my weak areas</button><button id="tnew">New test</button></div></div>`:'<button id="tsub2" style="width:100%">✅ Submit & check</button>');
+}
+$('tbox').onchange=e=>{if(e.target.type=='radio'&&TQ)TQ.ans[+e.target.name.slice(1)]=+e.target.value};
+$('tbox').oninput=e=>{if(e.target.dataset.s!=null&&TQ)TQ.ans[+e.target.dataset.s]=e.target.value};
+$('tbox').onclick=async e=>{const id=e.target.id,q=TQ;if(!q)return;
+ if(id=='tnew'){TQ=null;tshow();scrollTo(0,0)}
+ if(id=='twrong'){let n=0;q.qs.forEach((x,i)=>{if(q.res.m[i].s<1){S.cards.push({f:x.q,b:(x.t=='mcq'?x.o[x.a]:x.a)+(x.e?' — '+x.e:''),k:0,due:day()});n++}});save();e.target.textContent=n+' cards added ✅'}
+ if(id=='tweak'){e.target.textContent='...';const w=q.qs.filter((x,i)=>q.res.m[i].s<1).map(x=>x.q);try{q.adv=(await ask(SYS+'\nTopic: '+q.topic+'. The student got these questions wrong: '+JSON.stringify(w)+'\nIdentify their weak areas and give 5 key tips and a next study plan.')).text}catch(er){q.adv='⚠️ '+(er.message||'AI unavailable')}tshow()}
+ if(id=='tsub2'){const m=q.qs.map((x,i)=>x.t=='mcq'?{s:q.ans[i]===x.a?1:0}:{s:0,fb:''});
+  const si=q.qs.map((x,i)=>x.t=='short'&&(q.ans[i]||'').trim()?i:-1).filter(i=>i>=0);
+  if(si.length){e.target.textContent='AI is checking...';e.target.disabled=true;
+   try{const r=await ask(SYS+'\nCheck these short answers from a student. For each, give score 1 (correct), 0.5 (partial), 0 (wrong) and one line of feedback. Return ONLY a JSON array: [{"i":0,"s":1,"fb":".."}]\n'+JSON.stringify(si.map(i=>({i,q:q.qs[i].q,model:q.qs[i].a,student:q.ans[i]}))),true);
+    (Array.isArray(r)?r:[]).forEach(o=>{if(o&&m[o.i])m[o.i]={s:Math.max(0,Math.min(1,+o.s||0)),fb:String(o.fb||'')}})}
+   catch(er){si.forEach(i=>m[i].fb='AI could not check this')}}
+  const sc=m.reduce((a,b)=>a+b.s,0),pct=Math.round(sc/q.qs.length*100);
+  q.res={m,sc,pct,sec:Math.round((Date.now()-t0)/1000)};
+  S.tests.unshift({d:day(),topic:q.topic,sc,tot:q.qs.length,pct});S.tests=S.tests.slice(0,60);
+  const dd=day();S.log[dd]=S.log[dd]||{};S.log[dd][S.subs[0].n]=(S.log[dd][S.subs[0].n]||0)+Math.max(1,Math.round(q.res.sec/60));
+  save();tshow();thist();scrollTo(0,0)}};
+function thist(){const t=S.tests;if(!t.length){$('thist').innerHTML='<h3>History</h3><p class="mu">No tests taken yet.</p>';return}
+ const by={};t.forEach(x=>{(by[x.topic]=by[x.topic]||[]).push(x.pct)});
+ const avg=Object.entries(by).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b,0)/v.length),v.length]).sort((a,b)=>a[1]-b[1]);
+ $('thist').innerHTML='<h3>Topic-wise average (weakest first)</h3>'+avg.slice(0,6).map(a=>`<div style="margin-bottom:6px"><div class="row"><span>${esc(a[0])} <span class="mu">(${a[2]} test)</span></span><b class="n">${a[1]}%</b></div><div style="height:8px;background:var(--ac2);border-radius:8px"><div style="height:8px;width:${a[1]}%;background:${a[1]<60?'#d64545':'var(--ok)'};border-radius:8px"></div></div></div>`).join('')+'<h3 style="margin-top:12px">Recent tests</h3>'+t.slice(0,8).map(x=>`<div class="t"><span>${esc(x.topic)}<br><small class="mu">${x.d}</small></span><b>${x.sc}/${x.tot} · ${x.pct}%</b></div>`).join('')}
+/* DICTIONARY */
+S.words=S.words||[];let DR=null;
+const arr=a=>Array.isArray(a)?a.map(String):a?[String(a)]:[];
+function dshow(r){DR=r;const ur=arr(r.ur),sd=arr(r.sd),sy=arr(r.syn);
+ $('dres').innerHTML=`<div class="c"><div class="row"><h3 style="font-size:22px;margin:0">${esc(r.word)}</h3><span class="mu n">${esc(r.pos||'')} ${r.pron?'· '+esc(r.pron):''}</span></div><p>${esc(r.def||'')}</p>
+ <div class="msg ai"><b>Urdu · اردو</b><div dir="rtl" style="font-size:21px;line-height:1.8">${esc(ur.join('، '))}</div><div class="mu">${esc(r.ur_rom||'')}</div></div>
+ <div class="msg ai"><b>Sindhi · سنڌي</b><div dir="rtl" style="font-size:21px;line-height:1.8">${esc(sd.join('، '))}</div><div class="mu">${esc(r.sd_rom||'')}</div></div>
+ ${r.ex?`<p><b>Example:</b> ${esc(r.ex)}</p><p dir="rtl">${esc(r.ex_ur||'')}</p><p dir="rtl">${esc(r.ex_sd||'')}</p>`:''}
+ ${sy.length?`<p class="mu">Synonyms: ${esc(sy.join(', '))}</p>`:''}
+ <div class="row"><button class="g" id="dsave">⭐ Save word</button><button class="g" id="dcard">🃏 Make flashcard</button></div></div>`}
+async function dlook(){const w=$('dw').value.trim();if(!w)return;
+ if(!navigator.onLine){offDict(w);return}$('dmsg').textContent='Looking up...';$('dgo').disabled=true;
+ try{const r=await ask('You are an English to Urdu and Sindhi dictionary. Word or phrase: "'+w+'". Return ONLY a JSON object with keys: word, pos (part of speech), pron (phonetic), def (short English definition), ur (array of 1-3 Urdu meanings in Urdu script), ur_rom (Urdu meanings in Roman letters), sd (array of 1-3 Sindhi meanings in Sindhi Arabic script), sd_rom (Sindhi meanings in Roman letters), ex (one English example sentence), ex_ur (its Urdu translation), ex_sd (its Sindhi translation), syn (array of up to 4 English synonyms). If the word is misspelled, correct it in the word key.',true);
+  if(!r||!r.word)throw{message:'No result, try another word'};$('dmsg').textContent='';dshow(r)}
+ catch(e){if(!offDict(w,true))$('dmsg').textContent='⚠️ '+(e.message||'AI unavailable')}$('dgo').disabled=false}
+$('dgo').onclick=dlook;$('dw').onkeydown=e=>{if(e.key=='Enter')dlook()};
+$('dres').onclick=e=>{if(!DR)return;if(e.target.id=='dsave'){S.words=S.words.filter(x=>x.word.toLowerCase()!=DR.word.toLowerCase());S.words.unshift(DR);S.words=S.words.slice(0,200);save();dsaved();e.target.textContent='Saved ✅'}
+ if(e.target.id=='dcard'){S.cards.push({f:DR.word,b:'Urdu: '+arr(DR.ur).join(', ')+' | Sindhi: '+arr(DR.sd).join(', ')+(DR.def?' | '+DR.def:''),k:0,due:day()});save();e.target.textContent='Card added ✅'}};
+function dsaved(){$('dsaved').innerHTML='<h3>Saved words ('+S.words.length+')</h3>'+(S.words.map((x,i)=>`<div class="t"><span data-v="${i}" style="cursor:pointer"><b>${esc(x.word)}</b><br><small class="mu">${esc(arr(x.ur).join(', '))} · ${esc(arr(x.sd).join(', '))}</small></span><button class="d" data-r="${i}">✕</button></div>`).join('')||'<p class="mu">No saved words yet.</p>')}
+$('dsaved').onclick=e=>{const v=e.target.closest('[data-v]'),r=e.target.dataset.r;if(r!=null){S.words.splice(+r,1);save();dsaved()}else if(v){dshow(S.words[+v.dataset.v]);scrollTo(0,0)}};
+/* TRANSLATOR */
+const LG=[['en','English'],['ur','Urdu · اردو'],['sd','Sindhi · سنڌي'],['hi','Hindi · हिन्दी'],['ar','Arabic · العربية'],['pa','Punjabi'],['fr','French'],['es','Spanish'],['tr','Turkish'],['zh','Chinese']];
+const RTL=['ur','sd','ar'],lname=c=>LG.find(l=>l[0]==c)[1].split(' ·')[0];
+const PB={'hello':{ur:'ہیلو',sd:'هيلو',hi:'नमस्ते'},'thank you':{ur:'شکریہ',sd:'مهرباني',hi:'धन्यवाद'},'good morning':{ur:'صبح بخیر',sd:'صبح بخير',hi:'सुप्रभात'},'good night':{ur:'شب بخیر',sd:'شب بخير',hi:'शुभ रात्रि'},'how are you':{ur:'آپ کیسے ہیں',sd:'توهان ڪيئن آهيو',hi:'आप कैसे हैं'},'yes':{ur:'جی ہاں',sd:'ها',hi:'हाँ'},'no':{ur:'نہیں',sd:'نه',hi:'नहीं'},'please':{ur:'براہ مہربانی',sd:'مهرباني ڪري',hi:'कृपया'},'sorry':{ur:'معذرت',sd:'معاف ڪجو',hi:'माफ़ कीजिए'},'water':{ur:'پانی',sd:'پاڻي',hi:'पानी'},'book':{ur:'کتاب',sd:'ڪتاب',hi:'किताब'},'teacher':{ur:'استاد',sd:'استاد',hi:'शिक्षक'},'student':{ur:'طالب علم',sd:'شاگرد',hi:'विद्यार्थी'},'school':{ur:'اسکول',sd:'اسڪول',hi:'स्कूल'},'exam':{ur:'امتحان',sd:'امتحان',hi:'परीक्षा'},'help me':{ur:'میری مدد کریں',sd:'منهنجي مدد ڪريو',hi:'मेरी मदद कीजिए'},'what is your name':{ur:'آپ کا نام کیا ہے',sd:'توهان جو نالو ڇا آهي',hi:'आपका नाम क्या है'},'i do not understand':{ur:'مجھے سمجھ نہیں آیا',sd:'مون کي سمجهه ۾ نه آيو',hi:'मुझे समझ नहीं आया'},'friend':{ur:'دوست',sd:'دوست',hi:'दोस्त'},'time':{ur:'وقت',sd:'وقت',hi:'समय'}};
+$('tfrom').innerHTML=$('tto').innerHTML=LG.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');$('tto').value='ur';
+$('tpb').innerHTML=Object.keys(PB).map(k=>`<button class="g" data-p="${esc(k)}">${esc(k)}</button>`).join('');
+const norm=x=>String(x).trim().toLowerCase().replace(/[.!?؟۔,]+$/,'').replace(/'/g,'').replace("don’t",'do not').replace('dont','do not');
+function offTr(t,to){const k=norm(t);for(const en in PB){const a=Object.assign({en},PB[en]);if(Object.values(a).some(v=>norm(v)==k)&&a[to])return a[to]}return null}
+let TR=null;
+function tres(txt,to,src){TR={t:txt,src};$('tout').innerHTML=`<div class="c"><div class="msg ai" ${RTL.includes(to)?'dir="rtl" style="font-size:20px;line-height:1.8"':''}>${esc(txt)}</div><div class="row"><button class="g" id="tcp">📋 Copy</button><button class="g" id="tfc">🃏 Make flashcard</button></div></div>`}
+$('tswap').onclick=()=>{const a=$('tfrom').value;$('tfrom').value=$('tto').value;$('tto').value=a;if(TR){$('tin').value=TR.t;$('tout').innerHTML=''}};
+$('tpb').onclick=e=>{const p=e.target.dataset.p;if(!p)return;$('tfrom').value='en';$('tin').value=p;$('tgo2').click()};
+$('tout').onclick=e=>{if(!TR)return;if(e.target.id=='tcp'){try{navigator.clipboard.writeText(TR.t);e.target.textContent='Copied ✅'}catch(x){}}
+ if(e.target.id=='tfc'){S.cards.push({f:TR.src,b:TR.t,k:0,due:day()});save();e.target.textContent='Card added ✅'}};
+$('tgo2').onclick=async()=>{const t=$('tin').value.trim(),f=$('tfrom').value,to=$('tto').value,set=m=>{$('tmsg2').textContent=m};if(!t)return;
+ if(f==to)return tres(t,to,t);
+ const off=offTr(t,to);
+ if(!navigator.onLine){if(off){tres(off,to,t);set('📴 Offline · from the phrasebook')}else set('📴 You’re offline and this text isn’t in the phrasebook. Internet is needed.');return}
+ set('Translating...');$('tgo2').disabled=true;
+ try{need();const r=await ask('Translate the text below from '+lname(f)+' to '+lname(to)+'. Return ONLY the translation, with no explanation or quotes.\n\n'+t);tres(r.text.trim(),to,t);set('')}
+ catch(e){if(off){tres(off,to,t);set('AI unavailable · showing phrasebook result')}else set('⚠️ '+(e.message||'AI unavailable'))}
+ $('tgo2').disabled=false};
+
+/* OFFLINE DICTIONARY */
+const DW=('book|کتاب|ڪتاب|n;pen|قلم|قلم|n;pencil|پنسل|پنسل|n;paper|کاغذ|ڪاغذ|n;school|اسکول|اسڪول|n;teacher|استاد|استاد|n;student|طالب علم|شاگرد|n;lesson|سبق|سبق|n;exam|امتحان|امتحان|n;question|سوال|سوال|n;answer|جواب|جواب|n;word|لفظ|لفظ|n;language|زبان|ٻولي|n;read|پڑھنا|پڙهڻ|v;write|لکنا|لکڻ|v;learn|سیکھنا|سکڻ|v;teach|پڑھانا|پڙهائڻ|v;understand|سمجھنا|سمجهڻ|v;remember|یاد کرنا|ياد ڪرڻ|v;forget|بھولنا|وسارڻ|v;think|سوچنا|سوچڻ|v;ask|پوچھنا|پڇڻ|v;see|دیکھنا|ڏسڻ|v;listen|سننا|ٻڌڻ|v;speak|بولنا|ڳالهائڻ|v;go|جانا|وڃڻ|v;come|آنا|اچڻ|v;eat|کھانا|کائڻ|v;drink|پینا|پيئڻ|v;sleep|سونا|سمهڻ|v;water|پانی|پاڻي|n;food|کھانا|کاڌو|n;home|گھر|گهر|n;family|خاندان|ڪٽنب|n;mother|ماں|ماءُ|n;father|باپ|پيءُ|n;brother|بھائی|ڀاءُ|n;sister|بہن|ڀيڻ|n;friend|دوست|دوست|n;child|بچہ|ٻار|n;day|دن|ڏينهن|n;night|رات|رات|n;morning|صبح|صبح|n;week|ہفتہ|هفتو|n;year|سال|سال|n;today|آج|اڄ|adv;tomorrow|کل|سڀاڻي|adv;yesterday|کل|ڪالهه|adv;time|وقت|وقت|n;big|بڑا|وڏو|adj;small|چھوٹا|ننڍو|adj;good|اچھا|سٺو|adj;bad|برا|خراب|adj;new|نیا|نئون|adj;old|پرانا|پراڻو|adj;hot|گرم|گرم|adj;cold|ٹھنڈا|ٿڌو|adj;happy|خوش|خوش|adj;sad|اداس|اداس|adj;easy|آسان|آسان|adj;difficult|مشکل|ڏکيو|adj;true|سچ|سچ|adj;important|اہم|اهم|adj;beautiful|خوبصورت|خوبصورت|adj;red|سرخ|ڳاڙهو|adj;blue|نیلا|نيرو|adj;green|سبز|سائو|adj;white|سفید|اڇو|adj;black|کالا|ڪارو|adj;sun|سورج|سج|n;moon|چاند|چنڊ|n;star|ستارہ|تارو|n;sky|آسمان|آسمان|n;earth|زمین|زمين|n;tree|درخت|وڻ|n;river|دریا|درياهه|n;mountain|پہاڑ|جبل|n;money|پیسہ|پئسا|n;work|کام|ڪم|n;city|شہر|شهر|n;country|ملک|ملڪ|n;love|محبت|پيار|n;peace|امن|امن|n;health|صحت|صحت|n;knowledge|علم|علم|n').split(';').map(x=>x.split('|'));
+const PM={n:'noun',v:'verb',adj:'adjective',adv:'adverb'};
+function offDict(w,quiet){const k=norm(w);let r=S.words.find(x=>x.word.toLowerCase()==k);
+ if(!r){const e=DW.find(x=>x[0]==k);if(e)r={word:e[0],pos:PM[e[3]]||'',ur:[e[1]],sd:[e[2]]};else if(PB[k])r={word:k,pos:'phrase',ur:[PB[k].ur],sd:[PB[k].sd]}}
+ if(r){$('dmsg').textContent='📴 Built-in offline dictionary';dshow(r);return true}
+ if(quiet)return false;
+ const sg=DW.filter(x=>x[0].startsWith(k.slice(0,2))).slice(0,8).map(x=>x[0]);
+ $('dmsg').textContent='📴 Offline: “'+w+'” isn’t in the built-in dictionary.'+(sg.length?' Try: '+sg.join(', ')+'.':'')+' New words need internet.';return false}
+
+/* OFFLINE */
+function NET(){const on=navigator.onLine;document.body.classList.toggle('off',!on);$('net').textContent=on?'🟢 Online':'📴 Offline';$('offb').style.display=on?'none':'block'}
+addEventListener('online',()=>{NET();initAI()});addEventListener('offline',NET);NET();
+$('off').onclick=async()=>{try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'study-vip.html',data:'<!DOCTYPE html>\n'+document.documentElement.outerHTML})}catch(e){alert('Download is not available here. Save the page from your browser menu instead.')}};
+go('home');
+</script></
