@@ -111,7 +111,11 @@ body.off #nav button[data-t=ai]{opacity:.55}
 </section>
 
 <section class="sec" id="ai">
- <div class="c"><div class="chips" id="am"></div><div id="chat"><p class="mu">Ask anything. No API key needed. Pick a mode or just type.</p></div>
+ <div class="c"><h3>🔑 AI key (Gemini)</h3><p class="mu" id="kst"></p>
+  <input id="kin" type="password" placeholder="Paste your Gemini API key"><input id="kmod" placeholder="Model (optional)">
+  <div class="row"><button id="ksave">Save key</button><button class="g" id="kdel">Remove</button></div>
+  <p class="mu">The key stays only in this phone’s browser. Free key: aistudio.google.com</p></div>
+ <div class="c"><div class="chips" id="am"></div><div id="chat"><p class="mu">Ask anything. Pick a mode or just type.</p></div>
   <textarea id="ai_in" placeholder="Type your question..." style="min-height:60px"></textarea>
   <div class="row"><button id="asend">Send</button><button class="g" id="aclr">Clear</button></div></div>
 </section>
@@ -174,26 +178,29 @@ $('cq').onclick=e=>{if(e.target.id=='cc'){flip=!flip;$('cc').textContent=flip?cu
  if(e.target.dataset.del){S.cards=S.cards.filter(c=>c!==cur);save();cardQ()}};
 $('cadd').onclick=()=>{const f=$('cf').value.trim(),b=$('cb').value.trim();if(f&&b){S.cards.push({f,b,k:0,due:day()});$('cf').value=$('cb').value='';save();cardQ()}};
 
-/* AI (via Claude runtime, no API key) */
+/* AI (Claude runtime if available, otherwise your Gemini key) */
 let smp=null;
 function initAI(){try{if(typeof claude!='undefined'&&!smp)claude.use('sample').then(s=>{smp=s}).catch(()=>{})}catch(e){}}
 initAI();
-function need(){if(!navigator.onLine)throw{message:'📴 You’re offline. This feature needs internet; everything else works offline.'};if(!smp)throw{message:'AI works only when this link is opened inside the Claude app or claude.ai (login required).'}}
+function need(){if(!navigator.onLine)throw{message:'📴 You’re offline. This feature needs internet; everything else works offline.'};if(!smp&&!gk())throw{message:'🔑 Add your Gemini key in the AI tab first.'}}
 async function ask(input,json){
  need();
- return json?smp.json(input,{cache:false}):smp(input,{cache:false});
+ if(smp)return json?smp.json(input,{cache:false}):smp(input,{cache:false});
+ const t=await gem(input);
+ if(!json)return{text:t};
+ try{return pj(t)}catch(e){throw{message:'AI reply was not readable, please try again'}}
 }
 const SYS='You are a friendly study tutor. Reply in clear, concise English with examples.';
 const AM=[['Explain','Explain this topic in simple language with an example: '],['Quiz','Make 5 MCQs on this topic and give the answers at the end: '],['Summary','Give a short bullet-point summary of: '],['Memory trick','Give me a mnemonic and trick to remember: '],['Study plan','Make a 7-day study plan for: '],['Essay','Write a good essay (intro, body, conclusion) on: '],['Translate','Translate this between Urdu, Sindhi and English: '],['Math steps','Solve this step by step: '],['Key facts','Give 10 key facts about: ']];
 $('am').innerHTML=AM.map((m,i)=>`<button class="g" data-a="${i}">${m[0]}</button>`).join('');
 $('am').onclick=e=>{const i=e.target.dataset.a;if(i!=null){$('ai_in').value=AM[i][1];$('ai_in').focus()}};
 let hist=[];
-function show(){$('chat').innerHTML=hist.length?hist.map(m=>`<div class="msg ${m.role=='user'?'me':'ai'}">${esc(m.content)}</div>`).join(''):'<p class="mu">Ask anything. No API key needed.</p>'}
+function show(){$('chat').innerHTML=hist.length?hist.map(m=>`<div class="msg ${m.role=='user'?'me':'ai'}">${esc(m.content)}</div>`).join(''):'<p class="mu">Ask anything.</p>'}
 async function send(txt){
  hist.push({role:'user',content:txt});show();
  const box=document.createElement('div');box.className='msg ai';box.textContent='Thinking...';$('chat').appendChild(box);
  try{need();const inp=[{role:'user',content:SYS+'\n\nConversation so far:\n'+hist.slice(0,-1).slice(-8).map(m=>m.role+': '+m.content).join('\n')+'\n\nNew user question: '+txt}];
-  const r=await smp(inp,{cache:false,onText:({text})=>{box.textContent=text}});hist.push({role:'assistant',content:r.text});show()}
+  const r=smp?await smp(inp,{cache:false,onText:({text})=>{box.textContent=text}}):{text:await gem(inp[0].content)};hist.push({role:'assistant',content:r.text});show()}
  catch(e){hist.pop();box.textContent='⚠️ '+(e.message||'AI unavailable');}
 }
 $('asend').onclick=()=>{const t=$('ai_in').value.trim();if(t){$('ai_in').value='';send(t)}};
@@ -202,6 +209,23 @@ $('cai').onclick=async()=>{const t=$('ct').value.trim();if(!t)return;$('cst').te
  try{const r=await ask(SYS+'\nTopic: "'+t+'". Make 6 flashcards. Return ONLY a JSON array: [{"f":"question","b":"answer"}]',true);
   (Array.isArray(r)?r:[]).forEach(c=>c&&c.f&&c.b&&S.cards.push({f:String(c.f),b:String(c.b),k:0,due:day()}));save();$('cst').textContent='Cards added ✅';cardQ()}
  catch(e){$('cst').textContent='⚠️ '+(e.message||'AI unavailable')}};
+
+/* GEMINI KEY (for websites outside Claude) */
+const gk=()=>{try{return localStorage.getItem('gkey')||''}catch(e){return ''}};
+const gm=()=>{try{return localStorage.getItem('gmodel')||''}catch(e){return ''}};
+function kst(){$('kst').textContent=gk()?'✅ Key saved on this device'+(gm()?' · model: '+gm():''):'No key yet. Paste your Gemini key below.'}
+$('ksave').onclick=()=>{const k=$('kin').value.trim();if(!k)return;try{localStorage.setItem('gkey',k);const m=$('kmod').value.trim();if(m)localStorage.setItem('gmodel',m);else localStorage.removeItem('gmodel')}catch(e){alert('Could not save the key in this browser')}$('kin').value='';kst()};
+$('kdel').onclick=()=>{try{localStorage.removeItem('gkey');localStorage.removeItem('gmodel')}catch(e){}kst()};
+async function gem(prompt){const key=gk();if(!key)throw{message:'Add your Gemini key in the AI tab first.'};
+ const list=[gm()||'gemini-3.8-flash','gemini-3.5-flash-lite','gemini-2.5-flash'].filter((v,i,a)=>a.indexOf(v)==i);let err='AI error';
+ for(const m of list){let r;
+  try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:String(prompt)}]}]})})}catch(e){throw{message:'Network error. Check your internet.'}}
+  const d=await r.json().catch(()=>({}));
+  if(r.ok){const t=((d.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(t)return t;err='Empty reply, try again';break}
+  err=(d.error&&d.error.message)||('Error '+r.status);if(r.status!=404)break}
+ throw{message:err}}
+function pj(t){t=t.replace(/```json|```/g,'').trim();const a=t.search(/[\[{]/);if(a>0)t=t.slice(a);const z=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));if(z>=0)t=t.slice(0,z+1);return JSON.parse(t)}
+kst();
 
 /* NOTES */
 function notes(){$('nl').innerHTML=S.notes.map(n=>`<div class="c"><h3>${esc(n.t)}</h3><div style="white-space:pre-wrap">${esc(n.b)}</div>${n.s?`<div class="msg ai" style="margin:8px 0 0">${esc(n.s)}</div>`:''}<div class="row" style="margin-top:8px"><button class="g" data-ns="${n.id}">✨ Summary</button><button class="g" data-nq="${n.id}">🃏 Cards</button><button class="d n" data-nd="${n.id}">✕</button></div></div>`).join('')||'<p class="mu">No notes yet.</p>'}
@@ -318,4 +342,4 @@ function NET(){const on=navigator.onLine;document.body.classList.toggle('off',!o
 addEventListener('online',()=>{NET();initAI()});addEventListener('offline',NET);NET();
 $('off').onclick=async()=>{try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'study-vip.html',data:'<!DOCTYPE html>\n'+document.documentElement.outerHTML})}catch(e){alert('Download is not available here. Save the page from your browser menu instead.')}};
 go('home');
-</script></
+</script></body></html>
