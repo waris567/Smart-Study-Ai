@@ -42,7 +42,10 @@ nav button b{display:block;font-size:17px;font-weight:400}nav button.on{color:va
 .st div:nth-child(3){background:linear-gradient(135deg,#12a9c9,#2f6bff)}.st div:nth-child(4){background:linear-gradient(135deg,#1f9d63,#7ad65c)}
 .c h3{color:var(--ac)}.c{border-top:3px solid var(--ac)}
 body.off #nav button[data-t=ai]{opacity:.55}
-</style></head><body><div id="app">
+.lb{display:block;text-align:center;border-radius:12px;padding:10px 14px;background:var(--ac2);color:var(--ac);cursor:pointer;font:inherit}.lb.n{flex:none}.vh{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#tprev,#aprev,#iprev{display:none;max-width:100%;max-height:140px;border-radius:10px;margin-bottom:6px}
+#dbg{display:none;position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#d64545;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px}
+a.lb{text-decoration:none}nav{overflow-x:auto}nav button{min-width:0}
+</style></head><body><div id="dbg"></div><div id="app">
 <div class="hero"><div class="row" style="align-items:flex-start"><div><h1>🎓 Study VIP</h1><p>Study smart · Focus · Learn</p><span class="badge" id="net">🟢 Online</span></div><button id="th" class="n" style="padding:6px 10px">🌓</button></div></div>
 <div class="offb" id="offb">📴 Offline mode: timer, tasks, cards, notes, dictionary and phrasebook work. AI features need internet.</div>
 
@@ -99,9 +102,22 @@ body.off #nav button[data-t=ai]{opacity:.55}
  <div class="c"><h3>🌐 Language Translator</h3>
   <div class="row"><select id="tfrom"></select><button class="g n" id="tswap" style="margin-bottom:8px">⇄</button><select id="tto"></select></div>
   <textarea id="tin" placeholder="Type or paste text..."></textarea>
+  <div class="row" style="margin-bottom:8px"><button class="g" id="tcam">📷 Photo</button><button class="g" id="tmic">🎤 Speak</button></div><img id="tprev" alt=""><p class="mu" id="timg" style="cursor:pointer"></p>
   <button id="tgo2">Translate</button><p class="mu" id="tmsg2"></p></div>
  <div id="tout"></div>
  <div class="c"><h3>📴 Offline phrasebook</h3><p class="mu">Works without internet (English, Urdu, Sindhi, Hindi). Tap a phrase.</p><div class="chips" id="tpb"></div></div>
+</section>
+
+<section class="sec" id="img">
+ <div class="c"><h3>🎨 Image Studio</h3>
+  <div class="chips" id="imode"><button data-m="gen">✨ Generate</button><button class="g" data-m="edit">✏️ Edit photo</button></div>
+  <div id="iedit" style="display:none"><button class="g" id="icam" style="width:100%;margin-bottom:8px">📷 Add photo to edit</button><img id="iprev" alt=""><p class="mu" id="iimg" style="cursor:pointer"></p></div>
+  <textarea id="ipr" placeholder="Describe the image you want..."></textarea>
+  <div class="chips" id="isug"></div>
+  <select id="imodel"><option value="gemini-3.1-flash-image">Model: Nano Banana 2 (best)</option><option value="gemini-3.1-flash-lite-image">Model: Nano Banana 2 Lite (fast)</option><option value="gemini-2.5-flash-image">Model: Nano Banana (older)</option></select>
+  <button id="igo" style="width:100%">✨ Generate image</button><p class="mu" id="imsg"></p></div>
+ <div id="iout"></div>
+ <p class="mu">Needs your Gemini key. Image models may need billing enabled on the key. Images carry a SynthID watermark.</p>
 </section>
 
 <section class="sec" id="notes">
@@ -117,12 +133,27 @@ body.off #nav button[data-t=ai]{opacity:.55}
   <p class="mu">The key stays only in this phone’s browser. Free key: aistudio.google.com</p></div>
  <div class="c"><div class="chips" id="am"></div><div id="chat"><p class="mu">Ask anything. Pick a mode or just type.</p></div>
   <textarea id="ai_in" placeholder="Type your question..." style="min-height:60px"></textarea>
+  <div class="row" style="margin-bottom:8px"><select id="vlang" style="margin:0"><option value="en-US">Voice: English</option><option value="ur-PK">Voice: Urdu</option><option value="hi-IN">Voice: Hindi</option><option value="ar-SA">Voice: Arabic</option></select><button class="g n" id="amic">🎤</button><button class="g n" id="acam">📷</button><button class="g n" id="avo">🔊 Off</button></div>
+  <img id="aprev" alt=""><p class="mu" id="aimg" style="cursor:pointer"></p>
   <div class="row"><button id="asend">Send</button><button class="g" id="aclr">Clear</button></div></div>
 </section>
 </div>
+<div id="pm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;align-items:flex-end;justify-content:center">
+ <div style="background:var(--card);color:var(--tx);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))">
+  <h3 style="margin:0 0 6px;color:var(--tx)">📷 Add a photo</h3>
+  <p class="mu" id="ptxt"></p>
+  <video id="pvid" playsinline muted style="display:none;width:100%;border-radius:12px;margin-bottom:8px;background:#000"></video>
+  <button id="pallow" style="width:100%;margin-bottom:8px">📸 Allow camera</button>
+  <button id="pshot" style="display:none;width:100%;margin-bottom:8px">⚪ Capture photo</button>
+  <label class="lb" for="pfile" style="margin-bottom:8px">🖼️ Allow photos: choose from gallery</label>
+  <button class="g" id="pcancel" style="width:100%">Cancel</button>
+ </div></div>
+<input type="file" id="pfile" accept="image/*" class="vh"><input type="file" id="pcap" accept="image/*" capture="environment" class="vh">
 <nav id="nav"></nav>
 <script>
 const $=id=>document.getElementById(id);
+function dbg(m){const d=document.getElementById('dbg');if(d){d.textContent='⚠️ '+m+' (tap to close)';d.style.display='block';d.onclick=()=>{d.style.display='none'}}}
+addEventListener('error',e=>dbg(e.message||'Error'));addEventListener('unhandledrejection',e=>dbg((e.reason&&(e.reason.message||e.reason.name))||'Error'));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={log:{},subs:[{n:'General',g:300}],tasks:[],cards:[],notes:[],exam:null,theme:''};
 try{const r=localStorage.getItem('svip');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
@@ -131,7 +162,7 @@ const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.toISOStri
 if(S.theme)document.documentElement.dataset.theme=S.theme;
 $('th').onclick=()=>{const d=matchMedia('(prefers-color-scheme:dark)').matches;const cur=S.theme||(d?'dark':'light');S.theme=cur=='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;save()};
 
-const tabs=[['home','🏠','Home'],['timer','⏱️','Timer'],['tasks','✅','Tasks'],['cards','🃏','Cards'],['test','🧪','Test'],['dict','📖','Dict'],['trn','🌐','Trans'],['notes','📝','Notes'],['ai','🤖','AI']];
+const tabs=[['home','🏠','Home'],['timer','⏱️','Timer'],['tasks','✅','Tasks'],['cards','🃏','Cards'],['test','🧪','Test'],['dict','📖','Dict'],['trn','🌐','Trans'],['img','🎨','Image'],['notes','📝','Notes'],['ai','🤖','AI']];
 $('nav').innerHTML=tabs.map(t=>`<button data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join('');
 function go(t){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));if(t=='home')home();if(t=='timer')subSel('tsub');if(t=='tasks'){subSel('tts');tasks()}if(t=='cards')cardQ();if(t=='notes')notes();if(t=='test'){thist();tshow()}if(t=='dict')dsaved();scrollTo(0,0)}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
@@ -178,15 +209,15 @@ $('cq').onclick=e=>{if(e.target.id=='cc'){flip=!flip;$('cc').textContent=flip?cu
  if(e.target.dataset.del){S.cards=S.cards.filter(c=>c!==cur);save();cardQ()}};
 $('cadd').onclick=()=>{const f=$('cf').value.trim(),b=$('cb').value.trim();if(f&&b){S.cards.push({f,b,k:0,due:day()});$('cf').value=$('cb').value='';save();cardQ()}};
 
-/* AI (Claude runtime if available, otherwise your Gemini key) */
+/* AI (via Claude runtime, no API key) */
 let smp=null;
 function initAI(){try{if(typeof claude!='undefined'&&!smp)claude.use('sample').then(s=>{smp=s}).catch(()=>{})}catch(e){}}
 initAI();
 function need(){if(!navigator.onLine)throw{message:'📴 You’re offline. This feature needs internet; everything else works offline.'};if(!smp&&!gk())throw{message:'🔑 Add your Gemini key in the AI tab first.'}}
-async function ask(input,json){
+async function ask(input,json,img){
  need();
- if(smp)return json?smp.json(input,{cache:false}):smp(input,{cache:false});
- const t=await gem(input);
+ if(smp&&!(img&&gk())){const o={cache:false};if(img)o.images=img;return json?smp.json(input,o):smp(input,o)}
+ const t=await gem(input,img);
  if(!json)return{text:t};
  try{return pj(t)}catch(e){throw{message:'AI reply was not readable, please try again'}}
 }
@@ -196,14 +227,14 @@ $('am').innerHTML=AM.map((m,i)=>`<button class="g" data-a="${i}">${m[0]}</button
 $('am').onclick=e=>{const i=e.target.dataset.a;if(i!=null){$('ai_in').value=AM[i][1];$('ai_in').focus()}};
 let hist=[];
 function show(){$('chat').innerHTML=hist.length?hist.map(m=>`<div class="msg ${m.role=='user'?'me':'ai'}">${esc(m.content)}</div>`).join(''):'<p class="mu">Ask anything.</p>'}
-async function send(txt){
- hist.push({role:'user',content:txt});show();
+async function send(txt,img){
+ hist.push({role:'user',content:(img?'📷 ':'')+txt});show();
  const box=document.createElement('div');box.className='msg ai';box.textContent='Thinking...';$('chat').appendChild(box);
  try{need();const inp=[{role:'user',content:SYS+'\n\nConversation so far:\n'+hist.slice(0,-1).slice(-8).map(m=>m.role+': '+m.content).join('\n')+'\n\nNew user question: '+txt}];
-  const r=smp?await smp(inp,{cache:false,onText:({text})=>{box.textContent=text}}):{text:await gem(inp[0].content)};hist.push({role:'assistant',content:r.text});show()}
+  const o={cache:false,onText:({text})=>{box.textContent=text}};if(img)o.images=img;const r=(smp&&!(img&&gk()))?await smp(inp,o):{text:await gem(inp[0].content,img)};hist.push({role:'assistant',content:r.text});show();speak(r.text)}
  catch(e){hist.pop();box.textContent='⚠️ '+(e.message||'AI unavailable');}
 }
-$('asend').onclick=()=>{const t=$('ai_in').value.trim();if(t){$('ai_in').value='';send(t)}};
+$('asend').onclick=()=>{let t=$('ai_in').value.trim();if(!t&&!AIMG)return;if(!t)t='Read the question in the photo and answer it step by step.';else if(AIMG)t+=' (see the attached photo)';$('ai_in').value='';const im=AIMG;unpick($('aimg'),$('aprev'),v=>{AIMG=v});send(t,im)};
 $('aclr').onclick=()=>{hist=[];show()};
 $('cai').onclick=async()=>{const t=$('ct').value.trim();if(!t)return;$('cst').textContent='Creating cards...';
  try{const r=await ask(SYS+'\nTopic: "'+t+'". Make 6 flashcards. Return ONLY a JSON array: [{"f":"question","b":"answer"}]',true);
@@ -216,16 +247,89 @@ const gm=()=>{try{return localStorage.getItem('gmodel')||''}catch(e){return ''}}
 function kst(){$('kst').textContent=gk()?'✅ Key saved on this device'+(gm()?' · model: '+gm():''):'No key yet. Paste your Gemini key below.'}
 $('ksave').onclick=()=>{const k=$('kin').value.trim();if(!k)return;try{localStorage.setItem('gkey',k);const m=$('kmod').value.trim();if(m)localStorage.setItem('gmodel',m);else localStorage.removeItem('gmodel')}catch(e){alert('Could not save the key in this browser')}$('kin').value='';kst()};
 $('kdel').onclick=()=>{try{localStorage.removeItem('gkey');localStorage.removeItem('gmodel')}catch(e){}kst()};
-async function gem(prompt){const key=gk();if(!key)throw{message:'Add your Gemini key in the AI tab first.'};
+async function gem(prompt,img){const key=gk();if(!key)throw{message:'Add your Gemini key in the AI tab first.'};
+ const parts=[{text:String(prompt)}];if(img)parts.unshift({inline_data:{mime_type:img.type||'image/jpeg',data:await b64(img)}});
  const list=[gm()||'gemini-3.8-flash','gemini-3.5-flash-lite','gemini-2.5-flash'].filter((v,i,a)=>a.indexOf(v)==i);let err='AI error';
  for(const m of list){let r;
-  try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:String(prompt)}]}]})})}catch(e){throw{message:'Network error. Check your internet.'}}
+  try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts}]})})}catch(e){throw{message:'Network error. Check your internet.'}}
   const d=await r.json().catch(()=>({}));
   if(r.ok){const t=((d.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(t)return t;err='Empty reply, try again';break}
   err=(d.error&&d.error.message)||('Error '+r.status);if(r.status!=404)break}
  throw{message:err}}
 function pj(t){t=t.replace(/```json|```/g,'').trim();const a=t.search(/[\[{]/);if(a>0)t=t.slice(a);const z=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));if(z>=0)t=t.slice(0,z+1);return JSON.parse(t)}
 kst();
+
+/* PHOTO + VOICE */
+let TIMG=null,AIMG=null,VOICE=false;
+const TL={en:'en-US',ur:'ur-PK',sd:'ur-PK',hi:'hi-IN',ar:'ar-SA',pa:'pa-IN',fr:'fr-FR',es:'es-ES',tr:'tr-TR',zh:'zh-CN'};
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=()=>rej();im.src=u})}
+function b64(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b)})}
+function unpick(msg,prev,setter){setter(null);msg.textContent='';prev.style.display='none'}
+let PT='t',STREAM=null;
+function target(){return PT=='t'?[$('timg'),$('tprev'),v=>{TIMG=v}]:PT=='i'?[$('iimg'),$('iprev'),v=>{IIMG=v}]:[$('aimg'),$('aprev'),v=>{AIMG=v}]}
+function usePhoto(b){const [msg,prev,setter]=target();setter(b);try{prev.src=URL.createObjectURL(b);prev.style.display='block'}catch(x){}msg.textContent='📷 Photo ready ('+Math.round(b.size/1024)+' KB). Tap here to remove.'}
+function closePM(){if(STREAM){STREAM.getTracks().forEach(t=>t.stop());STREAM=null}$('pvid').style.display='none';$('pshot').style.display='none';$('pallow').style.display='block';$('pm').style.display='none'}
+function openPM(t){PT=t;$('ptxt').textContent='Study VIP needs your permission to use the camera or your photos. Choose one:';$('pm').style.display='flex'}
+$('tcam').onclick=()=>openPM('t');$('acam').onclick=()=>openPM('a');$('pcancel').onclick=closePM;
+$('pallow').onclick=async()=>{
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('pcap').click();return}
+ try{STREAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});const v=$('pvid');v.srcObject=STREAM;v.style.display='block';await v.play();$('pshot').style.display='block';$('pallow').style.display='none'}
+ catch(e){$('ptxt').textContent=(e&&e.name=='NotAllowedError')?'Camera permission was denied. Allow the camera for this site (lock icon next to the address), or choose from the gallery.':'Camera is not available here. Choose from the gallery instead.'}};
+$('pshot').onclick=()=>{const v=$('pvid');if(!v.videoWidth)return;const k=Math.min(1,1400/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>{closePM();if(b)usePhoto(b)},'image/jpeg',.85)};
+async function pickFile(e){const f=e.target.files[0];if(!f)return;const [msg]=target();closePM();msg.textContent='Loading photo: '+(f.name||'image')+' ('+Math.round(f.size/1024)+' KB)...';
+ let b;try{b=await shrink(f)}catch(x){if(/^image\/(jpeg|png|webp)$/.test(f.type)&&f.size<8e6)b=f;else{msg.textContent='⚠️ Could not read this photo. Try a JPG or PNG.';return}}
+ usePhoto(b);if(b!==f)e.target.value=''}
+$('pfile').onchange=pickFile;$('pcap').onchange=pickFile;
+async function trImg(f,to,set){
+ if(!navigator.onLine)return set('📴 Photo translation needs internet.');
+ set('Reading the photo...');$('tgo2').disabled=true;
+ try{const r=await ask('Read all the text in this photo and translate it to '+lname(to)+'. The text may be in '+lname(f)+' or another language. Return ONLY the translation, with no explanation.',false,TIMG);tres(String(r.text).trim(),to,'📷 photo');set('');unpick($('timg'),$('tprev'),v=>{TIMG=v})}
+ catch(e){set('⚠️ '+(e.message||'AI unavailable'))}
+ $('tgo2').disabled=false}
+$('timg').onclick=()=>unpick($('timg'),$('tprev'),v=>{TIMG=v});
+$('aimg').onclick=()=>unpick($('aimg'),$('aprev'),v=>{AIMG=v});
+function mic(target,lang,btn){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R)return alert('Voice input is not supported in this browser. Please use Chrome.');
+ if(!navigator.onLine)return alert('Voice input needs internet.');
+ const old=btn.textContent,r=new R();r.lang=lang;r.interimResults=false;btn.textContent='🔴';
+ r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join(' ');target.value=(target.value?target.value+' ':'')+t};
+ r.onerror=e=>{if(e.error=='not-allowed')alert('Please allow the microphone for this site.')};
+ r.onend=()=>{btn.textContent=old};try{r.start()}catch(x){btn.textContent=old}}
+$('amic').onclick=()=>mic($('ai_in'),$('vlang').value,$('amic'));
+$('tmic').onclick=()=>mic($('tin'),TL[$('tfrom').value]||'en-US',$('tmic'));
+function speak(t,lang,force){if(!VOICE&&!force)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[*#_`]/g,'').slice(0,3000));u.lang=lang||$('vlang').value;speechSynthesis.speak(u)}catch(e){}}
+$('avo').onclick=()=>{VOICE=!VOICE;$('avo').textContent=VOICE?'🔊 On':'🔊 Off';if(!VOICE)try{speechSynthesis.cancel()}catch(e){}};
+
+/* IMAGE STUDIO (generate + edit) */
+let IIMG=null,IM='gen',IRES=null;
+const SUG={gen:['A labelled diagram of the water cycle','A cartoon of a happy student reading','A colorful study poster about time management','A realistic photo of a bright classroom'],edit:['Make the background white','Convert this to black and white','Improve brightness and clarity','Remove the text from this image']};
+function imode(m){IM=m;[...$('imode').children].forEach(b=>b.className=b.dataset.m==m?'':'g');$('iedit').style.display=m=='edit'?'block':'none';$('ipr').placeholder=m=='edit'?'What should change? (e.g. make the background white)':'Describe the image you want...';$('igo').textContent=m=='edit'?'✏️ Edit image':'✨ Generate image';$('isug').innerHTML=SUG[m].map(x=>`<button class="g" data-s="${esc(x)}">${esc(x)}</button>`).join('')}
+$('imode').onclick=e=>{if(e.target.dataset.m)imode(e.target.dataset.m)};
+$('isug').onclick=e=>{if(e.target.dataset.s)$('ipr').value=e.target.dataset.s};
+$('icam').onclick=()=>openPM('i');
+$('iimg').onclick=()=>unpick($('iimg'),$('iprev'),v=>{IIMG=v});
+async function gemImg(prompt,img,model){const key=gk();if(!key)throw{message:'Add your Gemini key in the AI tab first.'};
+ const parts=[{text:prompt}];if(img)parts.unshift({inline_data:{mime_type:img.type||'image/jpeg',data:await b64(img)}});
+ let r;try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts}],generationConfig:{responseModalities:['TEXT','IMAGE']}})})}catch(e){throw{message:'Network error. Check your internet.'}}
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok){const m=(d.error&&d.error.message)||('Error '+r.status);throw{message:(r.status==429||/quota|billing|free/i.test(m))?'Image limit reached or billing is needed for this key. ('+m.slice(0,120)+')':m}}
+ const ps=((d.candidates||[])[0]?.content?.parts)||[];let im=null,tx='';
+ ps.forEach(p=>{const i=p.inlineData||p.inline_data;if(i&&i.data&&!im)im={mime:i.mimeType||i.mime_type||'image/png',data:i.data};else if(p.text)tx+=p.text});
+ if(!im)throw{message:tx?('The model replied with text only: '+tx.slice(0,200)):'No image was returned. Try a different prompt.'};
+ return{src:'data:'+im.mime+';base64,'+im.data,text:tx,mime:im.mime}}
+$('igo').onclick=async()=>{const p=$('ipr').value.trim(),m=$('imsg');
+ if(!p)return m.textContent='Write what you want first.';
+ if(IM=='edit'&&!IIMG)return m.textContent='Add a photo to edit first.';
+ if(!navigator.onLine)return m.textContent='📴 Image tools need internet.';
+ m.textContent='Creating image... this can take 10-30 seconds.';$('igo').disabled=true;
+ const models=[$('imodel').value,'gemini-3.1-flash-image','gemini-2.5-flash-image'].filter((v,i,a)=>a.indexOf(v)==i);
+ try{let r,err;for(const md of models){try{r=await gemImg(IM=='edit'?'Edit this image: '+p:'Create an image: '+p,IM=='edit'?IIMG:null,md);break}catch(e){err=e;if(!/not found|not supported|404/i.test((e&&e.message)||''))break}}
+  if(!r)throw err;IRES=r;
+  $('iout').innerHTML=`<div class="c"><img src="${r.src}" style="width:100%;border-radius:12px" alt="result">${r.text?`<p class="mu">${esc(r.text)}</p>`:''}<div class="row" style="margin-top:8px"><a class="lb" download="study-vip-image.${r.mime.includes('jpeg')?'jpg':'png'}" href="${r.src}">⬇️ Download</a><button class="g" id="iuse">✏️ Edit this</button></div></div>`;m.textContent=''}
+ catch(e){m.textContent='⚠️ '+((e&&e.message)||'AI unavailable')}
+ $('igo').disabled=false};
+$('iout').onclick=async e=>{if(e.target.id=='iuse'&&IRES){try{const b=await (await fetch(IRES.src)).blob();imode('edit');IIMG=b;$('iprev').src=URL.createObjectURL(b);$('iprev').style.display='block';$('iimg').textContent='📷 Result loaded for editing. Tap here to remove.';$('ipr').value='';scrollTo(0,0)}catch(x){dbg('Could not load the result for editing')}}};
+imode('gen');
 
 /* NOTES */
 function notes(){$('nl').innerHTML=S.notes.map(n=>`<div class="c"><h3>${esc(n.t)}</h3><div style="white-space:pre-wrap">${esc(n.b)}</div>${n.s?`<div class="msg ai" style="margin:8px 0 0">${esc(n.s)}</div>`:''}<div class="row" style="margin-top:8px"><button class="g" data-ns="${n.id}">✨ Summary</button><button class="g" data-nq="${n.id}">🃏 Cards</button><button class="d n" data-nd="${n.id}">✕</button></div></div>`).join('')||'<p class="mu">No notes yet.</p>'}
@@ -313,12 +417,14 @@ $('tpb').innerHTML=Object.keys(PB).map(k=>`<button class="g" data-p="${esc(k)}">
 const norm=x=>String(x).trim().toLowerCase().replace(/[.!?؟۔,]+$/,'').replace(/'/g,'').replace("don’t",'do not').replace('dont','do not');
 function offTr(t,to){const k=norm(t);for(const en in PB){const a=Object.assign({en},PB[en]);if(Object.values(a).some(v=>norm(v)==k)&&a[to])return a[to]}return null}
 let TR=null;
-function tres(txt,to,src){TR={t:txt,src};$('tout').innerHTML=`<div class="c"><div class="msg ai" ${RTL.includes(to)?'dir="rtl" style="font-size:20px;line-height:1.8"':''}>${esc(txt)}</div><div class="row"><button class="g" id="tcp">📋 Copy</button><button class="g" id="tfc">🃏 Make flashcard</button></div></div>`}
+function tres(txt,to,src){TR={t:txt,src,to};$('tout').innerHTML=`<div class="c"><div class="msg ai" ${RTL.includes(to)?'dir="rtl" style="font-size:20px;line-height:1.8"':''}>${esc(txt)}</div><div class="row"><button class="g" id="tcp">📋 Copy</button><button class="g" id="tsp">🔊 Listen</button><button class="g" id="tfc">🃏 Make flashcard</button></div></div>`}
 $('tswap').onclick=()=>{const a=$('tfrom').value;$('tfrom').value=$('tto').value;$('tto').value=a;if(TR){$('tin').value=TR.t;$('tout').innerHTML=''}};
 $('tpb').onclick=e=>{const p=e.target.dataset.p;if(!p)return;$('tfrom').value='en';$('tin').value=p;$('tgo2').click()};
 $('tout').onclick=e=>{if(!TR)return;if(e.target.id=='tcp'){try{navigator.clipboard.writeText(TR.t);e.target.textContent='Copied ✅'}catch(x){}}
+ if(e.target.id=='tsp')speak(TR.t,TL[TR.to],true);
  if(e.target.id=='tfc'){S.cards.push({f:TR.src,b:TR.t,k:0,due:day()});save();e.target.textContent='Card added ✅'}};
-$('tgo2').onclick=async()=>{const t=$('tin').value.trim(),f=$('tfrom').value,to=$('tto').value,set=m=>{$('tmsg2').textContent=m};if(!t)return;
+$('tgo2').onclick=async()=>{const t=$('tin').value.trim(),f=$('tfrom').value,to=$('tto').value,set=m=>{$('tmsg2').textContent=m};if(!t&&!TIMG)return;
+ if(TIMG)return trImg(f,to,set);
  if(f==to)return tres(t,to,t);
  const off=offTr(t,to);
  if(!navigator.onLine){if(off){tres(off,to,t);set('📴 Offline · from the phrasebook')}else set('📴 You’re offline and this text isn’t in the phrasebook. Internet is needed.');return}
@@ -338,7 +444,7 @@ function offDict(w,quiet){const k=norm(w);let r=S.words.find(x=>x.word.toLowerCa
  $('dmsg').textContent='📴 Offline: “'+w+'” isn’t in the built-in dictionary.'+(sg.length?' Try: '+sg.join(', ')+'.':'')+' New words need internet.';return false}
 
 /* OFFLINE */
-function NET(){const on=navigator.onLine;document.body.classList.toggle('off',!on);$('net').textContent=on?'🟢 Online':'📴 Offline';$('offb').style.display=on?'none':'block'}
+function NET(){const on=navigator.onLine;document.body.classList.toggle('off',!on);$('net').textContent=(on?'🟢 Online':'📴 Offline')+' · v6';$('offb').style.display=on?'none':'block'}
 addEventListener('online',()=>{NET();initAI()});addEventListener('offline',NET);NET();
 $('off').onclick=async()=>{try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'study-vip.html',data:'<!DOCTYPE html>\n'+document.documentElement.outerHTML})}catch(e){alert('Download is not available here. Save the page from your browser menu instead.')}};
 go('home');
