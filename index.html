@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6c4cf1"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Study VIP</title>
+<meta name="theme-color" content="#6c4cf1"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>Study VIP</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#f6f5fb;--card:#fff;--tx:#1d1b2e;--mu:#6b6880;--ac:#6c4cf1;--ac2:#e9e4ff;--ok:#1f9d63;--bd:#e4e1f0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13121c;--card:#1e1c2c;--tx:#efedf8;--mu:#9d9ab3;--ac:#8c74ff;--ac2:#2c2750;--ok:#3ecf8e;--bd:#2f2c44}}
@@ -44,7 +44,7 @@ nav button b{display:block;font-size:17px;font-weight:400}nav button.on{color:va
 body.off #nav button[data-t=ai]{opacity:.55}
 .lb{display:block;text-align:center;border-radius:12px;padding:10px 14px;background:var(--ac2);color:var(--ac);cursor:pointer;font:inherit}.lb.n{flex:none}.vh{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#tprev,#aprev,#iprev{display:none;max-width:100%;max-height:140px;border-radius:10px;margin-bottom:6px}
 #dbg{display:none;position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#d64545;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px}
-a.lb{text-decoration:none}nav{overflow-x:auto}nav button{min-width:0}
+.fi{width:100%;margin-bottom:8px;padding:10px;border:1px dashed var(--ac);border-radius:12px;background:var(--ac2);color:var(--ac);font:inherit}.fi::file-selector-button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 12px;margin-right:10px;font:inherit}a.lb{text-decoration:none}nav{overflow-x:auto}nav button{min-width:0}
 </style></head><body><div id="dbg"></div><div id="app">
 <div class="hero"><div class="row" style="align-items:flex-start"><div><h1>🎓 Study VIP</h1><p>Study smart · Focus · Learn</p><span class="badge" id="net">🟢 Online</span></div><button id="th" class="n" style="padding:6px 10px">🌓</button></div></div>
 <div class="offb" id="offb">📴 Offline mode: timer, tasks, cards, notes, dictionary and phrasebook work. AI features need internet.</div>
@@ -145,10 +145,11 @@ a.lb{text-decoration:none}nav{overflow-x:auto}nav button{min-width:0}
   <video id="pvid" playsinline muted style="display:none;width:100%;border-radius:12px;margin-bottom:8px;background:#000"></video>
   <button id="pallow" style="width:100%;margin-bottom:8px">📸 Allow camera</button>
   <button id="pshot" style="display:none;width:100%;margin-bottom:8px">⚪ Capture photo</button>
-  <label class="lb" for="pfile" style="margin-bottom:8px">🖼️ Allow photos: choose from gallery</label>
+  <p class="mu" style="margin:6px 0 4px">🖼️ Gallery / photos:</p><input type="file" id="pfile" accept="image/*" class="fi">
+  <p class="mu" style="margin:6px 0 4px">📁 Any file (use this if the gallery does not work):</p><input type="file" id="pfile2" class="fi">
   <button class="g" id="pcancel" style="width:100%">Cancel</button>
  </div></div>
-<input type="file" id="pfile" accept="image/*" class="vh"><input type="file" id="pcap" accept="image/*" capture="environment" class="vh">
+<input type="file" id="pcap" accept="image/*" capture="environment" class="vh">
 <nav id="nav"></nav>
 <script>
 const $=id=>document.getElementById(id);
@@ -269,17 +270,24 @@ let PT='t',STREAM=null;
 function target(){return PT=='t'?[$('timg'),$('tprev'),v=>{TIMG=v}]:PT=='i'?[$('iimg'),$('iprev'),v=>{IIMG=v}]:[$('aimg'),$('aprev'),v=>{AIMG=v}]}
 function usePhoto(b){const [msg,prev,setter]=target();setter(b);try{prev.src=URL.createObjectURL(b);prev.style.display='block'}catch(x){}msg.textContent='📷 Photo ready ('+Math.round(b.size/1024)+' KB). Tap here to remove.'}
 function closePM(){if(STREAM){STREAM.getTracks().forEach(t=>t.stop());STREAM=null}$('pvid').style.display='none';$('pshot').style.display='none';$('pallow').style.display='block';$('pm').style.display='none'}
-function openPM(t){PT=t;$('ptxt').textContent='Study VIP needs your permission to use the camera or your photos. Choose one:';$('pm').style.display='flex'}
+function openPM(t){PT=t;['pfile','pfile2','pcap'].forEach(id=>{try{$(id).value=''}catch(x){}});$('ptxt').textContent='Study VIP needs your permission to use the camera or your photos. Choose one:';$('pm').style.display='flex'}
 $('tcam').onclick=()=>openPM('t');$('acam').onclick=()=>openPM('a');$('pcancel').onclick=closePM;
 $('pallow').onclick=async()=>{
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('pcap').click();return}
  try{STREAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});const v=$('pvid');v.srcObject=STREAM;v.style.display='block';await v.play();$('pshot').style.display='block';$('pallow').style.display='none'}
  catch(e){$('ptxt').textContent=(e&&e.name=='NotAllowedError')?'Camera permission was denied. Allow the camera for this site (lock icon next to the address), or choose from the gallery.':'Camera is not available here. Choose from the gallery instead.'}};
 $('pshot').onclick=()=>{const v=$('pvid');if(!v.videoWidth)return;const k=Math.min(1,1400/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>{closePM();if(b)usePhoto(b)},'image/jpeg',.85)};
-async function pickFile(e){const f=e.target.files[0];if(!f)return;const [msg]=target();closePM();msg.textContent='Loading photo: '+(f.name||'image')+' ('+Math.round(f.size/1024)+' KB)...';
- let b;try{b=await shrink(f)}catch(x){if(/^image\/(jpeg|png|webp)$/.test(f.type)&&f.size<8e6)b=f;else{msg.textContent='⚠️ Could not read this photo. Try a JPG or PNG.';return}}
- usePhoto(b);if(b!==f)e.target.value=''}
-$('pfile').onchange=pickFile;$('pcap').onchange=pickFile;
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))])}
+async function toJpeg(f){
+ try{if(window.createImageBitmap){const bm=await withTimeout(createImageBitmap(f,{resizeWidth:1400,resizeQuality:'medium'}),8000);const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);if(bm.close)bm.close();const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(b&&b.size)return b}}catch(x){}
+ try{return await withTimeout(shrink(f),8000)}catch(x){}
+ if((!f.type||/^image\//.test(f.type))&&f.size>0&&f.size<8e6)return f;
+ throw new Error('Could not read this photo ('+(f.type||'unknown type')+', '+Math.round(f.size/1024)+' KB). Try a smaller JPG or PNG.')}
+async function pickFile(e){const f=e.target.files&&e.target.files[0];if(!f)return;const [msg]=target();
+ const note=m=>{msg.textContent=m;$('ptxt').textContent=m};
+ note('Loading photo: '+(f.name||'image')+' ('+Math.round(f.size/1024)+' KB)...');
+ try{const b=await toJpeg(f);closePM();usePhoto(b)}catch(x){note('⚠️ '+x.message)}}
+['pfile','pfile2','pcap'].forEach(id=>{$(id).onchange=pickFile});
 async function trImg(f,to,set){
  if(!navigator.onLine)return set('📴 Photo translation needs internet.');
  set('Reading the photo...');$('tgo2').disabled=true;
@@ -444,8 +452,10 @@ function offDict(w,quiet){const k=norm(w);let r=S.words.find(x=>x.word.toLowerCa
  $('dmsg').textContent='📴 Offline: “'+w+'” isn’t in the built-in dictionary.'+(sg.length?' Try: '+sg.join(', ')+'.':'')+' New words need internet.';return false}
 
 /* OFFLINE */
-function NET(){const on=navigator.onLine;document.body.classList.toggle('off',!on);$('net').textContent=(on?'🟢 Online':'📴 Offline')+' · v6';$('offb').style.display=on?'none':'block'}
+let OFFREADY=false;
+function NET(){const on=navigator.onLine;document.body.classList.toggle('off',!on);$('net').textContent=(on?'🟢 Online':'📴 Offline')+' · v8'+(OFFREADY?' · offline ready ✅':'');$('offb').style.display=on?'none':'block'}
 addEventListener('online',()=>{NET();initAI()});addEventListener('offline',NET);NET();
 $('off').onclick=async()=>{try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'study-vip.html',data:'<!DOCTYPE html>\n'+document.documentElement.outerHTML})}catch(e){alert('Download is not available here. Save the page from your browser menu instead.')}};
 go('home');
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{OFFREADY=true;NET()}).catch(()=>{})}
 </script></body></html>
